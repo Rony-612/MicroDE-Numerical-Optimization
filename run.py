@@ -20,8 +20,8 @@ warnings.filterwarnings(
 # CONFIGURACIÓN EXPERIMENTAL
 # ─────────────────────────────────────────────────────────────────────────────
 
-DIMENSIONES   = [10]
-NUM_CORRIDAS  = 3
+DIMENSIONES   = [10, 30, 50]
+NUM_CORRIDAS  = 33
 MAX_FES_POR_D = 10_000          # se multiplica por D
 
 # Parámetros DE
@@ -34,7 +34,7 @@ TAM_POB_MICRO = 5               # µDE / SA-µDE: micro población
 REINICIO_CADA = 30              #generaciones entre reinicios de µDE
 
 # Paralelismo: cuántos cores usar (-1 = todos)
-N_JOBS = 1
+N_JOBS = -1
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_DIR  = os.path.join(BASE_DIR, "resultados")
@@ -125,7 +125,6 @@ def main():
     for dim in DIMENSIONES:
         max_fes = MAX_FES_POR_D * dim
         funciones_dim = benchmark_funciones(dim)
-        funciones_dim = {"F3": funciones_dim["F3"]}
 
         for nombre_fn in funciones_dim:
             ejecutar_funcion(nombre_fn, dim, max_fes)
